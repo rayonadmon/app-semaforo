@@ -1,0 +1,101 @@
+APP SEMÁFORO · VERSIÓN 1
+========================
+
+Qué es
+------
+Una app web instalable (PWA) para iPhone y Android. HTML, CSS y JavaScript sin
+framework y sin paso de compilación. Todo se guarda en el teléfono de quien la usa
+(localStorage). No hay servidor, cuentas, analítica ni llamadas a terceros.
+Funciona sin internet después de la primera visita.
+
+Archivos
+--------
+index.html              La página de la app
+estilos.css             Colores y estilo (paleta de ro.void, fuentes del sistema)
+config.js               NÚMERO DE ROBERTO Y NOMBRE DE LA APP (lo único que hay que cambiar)
+data.js                 Textos aprobados: preguntas, tareas, respuestas, ruta de venta
+app.js                  La lógica de la app
+sw.js                   Service worker (guarda la app para usarla sin internet)
+manifest.webmanifest    Nombre, colores e íconos para instalarla
+iconos/                 Íconos provisionales (semáforo sobre fondo negro)
+herramientas/generar_iconos.py   Vuelve a generar los íconos provisionales
+
+Cómo probarla en la computadora
+-------------------------------
+1. Abre una terminal en esta carpeta.
+2. Escribe:   python -I -m http.server 8765 --bind 127.0.0.1
+3. Abre en el navegador:   http://127.0.0.1:8765/
+4. Para verla del tamaño de un teléfono: en Chrome o Edge, F12 y el ícono de teléfono.
+5. Para detenerla: Ctrl+C en la terminal.
+
+Cómo probarla en un iPhone de verdad
+------------------------------------
+El iPhone solo instala la app y la deja funcionar sin internet si se abre desde una
+dirección https. Desde la red de la casa (http://192.168...) se ve, pero no
+funciona sin internet. Lo más simple es publicarla en un hosting gratuito (abajo)
+con una dirección de prueba y abrirla en Safari:
+  Compartir → "Agregar a inicio".
+En Android: Chrome → menú → "Instalar app" o "Agregar a pantalla principal".
+
+OJO en iPhone: lo que se anota en Safari y lo que se anota en la app instalada en el
+inicio son datos separados. Hay que usar siempre la app instalada.
+
+Cómo cambiar el número de WhatsApp y el nombre
+----------------------------------------------
+1. Abre config.js.
+2. ROBERTO_WHATSAPP: solo dígitos, con lada de país. Ejemplo: "5213312345678".
+   Mientras diga "INSERIR", el botón abre WhatsApp con el mensaje escrito, pero sin
+   destinatario (la persona elige el contacto).
+3. APP_NAME: el nombre público de la app.
+4. Si cambias el nombre, cámbialo también en manifest.webmanifest ("name" y
+   "short_name") y en index.html (<title> y apple-mobile-web-app-title).
+5. Cada vez que cambies cualquier archivo, abre sw.js y sube el número de CACHE
+   (app-semaforo-v1 → app-semaforo-v2). Si no, los teléfonos que ya la tienen
+   siguen viendo la versión anterior.
+
+Otros ajustes en config.js
+--------------------------
+SEMANAS_PUENTE: cuántas semanas seguidas con el mismo paso caído hacen aparecer
+"¿Lo revisamos juntos? → Punto Ciego" en Mis números. Hoy: 3. [A VALIDAR]
+MINIMO_SEMANA: mínimo de personas anotadas en una semana para contarla. Hoy: 3.
+
+Recordatorios
+-------------
+- Al abrir la app, "Hoy toca" muestra a quién le toca seguimiento, y la pestaña
+  muestra un número rojo con los pendientes.
+- Opcional (en Ajustes): el número de pendientes en el ícono de la app
+  (iPhone con iOS 16.4 o más y la app instalada; pide permiso de notificaciones).
+  Se actualiza cada vez que se abre la app.
+- No hay notificaciones programadas: en iPhone eso exige un servidor de
+  notificaciones (push), y la versión 1 no tiene servidor.
+
+Respaldo
+--------
+Ajustes → "Guardar respaldo" crea un archivo .json con todo. En el iPhone abre el
+menú de compartir para guardarlo en Archivos, mandarlo por correo, etc.
+"Recuperar respaldo" lo carga de nuevo (reemplaza lo que hay en la app).
+
+Qué hace falta para publicarla en app.rovoid.com.mx   [TODO ESTO A VALIDAR]
+---------------------------------------------------
+Es un sitio estático: cualquier hosting de archivos estáticos con https sirve.
+Opciones (precios aproximados, revisar antes de contratar):
+  a) Cloudflare Pages: plan gratuito, https incluido, dominio propio gratis.
+  b) Netlify: plan gratuito para un sitio así de pequeño, https incluido.
+  c) GitHub Pages: gratis con repositorio público, https incluido.
+  d) El mismo hosting donde vive rovoid.com.mx, en una carpeta o subdominio
+     (costo: el que ya se paga; depende del plan actual).
+Pasos generales:
+  1. Subir el contenido de esta carpeta (sin "herramientas/" si se quiere).
+  2. En el administrador del dominio rovoid.com.mx, crear el subdominio "app"
+     (registro CNAME) apuntando al hosting elegido.
+  3. Esperar a que el hosting active el https (minutos a unas horas).
+  4. Probar en un iPhone: abrir https://app.rovoid.com.mx, "Agregar a inicio",
+     anotar un prospecto, cerrar, abrir en modo avión.
+Costo esperado: 0 MXN extra con las opciones a, b o c (el dominio ya existe).
+Nada de esto se ha contratado ni publicado.
+
+Pendiente antes de publicar
+---------------------------
+- Número de WhatsApp de Roberto y nombre público de la app.
+- Íconos definitivos (hoy son provisionales).
+- Que el dueño la pruebe una semana con prospectos reales (Roteiro de versiones).
