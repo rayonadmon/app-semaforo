@@ -1,5 +1,5 @@
-APP SEMÁFORO · VERSIÓN 1
-========================
+APP SEMÁFORO · VERSIÓN 1.1
+==========================
 
 Qué es
 ------
@@ -13,12 +13,50 @@ Archivos
 index.html              La página de la app
 estilos.css             Colores y estilo (paleta de ro.void, fuentes del sistema)
 config.js               NÚMERO DE ROBERTO Y NOMBRE DE LA APP (lo único que hay que cambiar)
-data.js                 Textos aprobados: preguntas, tareas, respuestas, ruta de venta
+data.js                 Textos aprobados: preguntas, tareas, respuestas, ruta de venta,
+                        Revisa tu anuncio y Cómo van mis campañas
+ideas.js                Las 60 ideas de Inspírate y los 5 tipos de carrusel (nuevo en 1.1)
 app.js                  La lógica de la app
 sw.js                   Service worker (guarda la app para usarla sin internet)
 manifest.webmanifest    Nombre, colores e íconos para instalarla
 iconos/                 Íconos provisionales (semáforo sobre fondo negro)
 herramientas/generar_iconos.py   Vuelve a generar los íconos provisionales
+
+Qué cambió en la versión 1.1
+----------------------------
+- Estilo nuevo (el de la muestra aprobada): barras que se llenan, semáforo que se
+  prende luz por luz, confeti al terminar el Semáforo y al marcar una venta, racha
+  de días en Hoy toca, tarjetas de prospectos con color según el paso, medidor con
+  aguja en Revisa tu anuncio y pantallas vacías con una invitación.
+- 5 pestañas: Hoy toca · Vender (Mis prospectos, Respuestas listas) · Contenido
+  (Inspírate, Crea tu carrusel) · Campañas (Cómo van mis campañas, Revisa tu
+  anuncio) · Mi negocio (Mis números, Semáforo).
+- Revisa tu anuncio: 5 números de la captura, una pregunta por pantalla. El color
+  se calcula solo contra la ganancia del negocio (no hay promedios de internet).
+- Cómo van mis campañas: cada revisión se guarda; gráfica semana a semana.
+- Crea tu carrusel (guiado) e Inspírate (60 ideas, idea del día en Hoy toca).
+- Los datos de la v1 se actualizan solos al abrir la 1.1 (misma llave
+  "appsemaforo:v1", con version: 2). La primera vez se guarda además una copia
+  intacta de lo de la v1 en "appsemaforo:copia-v1", por si algo saliera mal.
+- El respaldo incluye campañas, ideas hechas y carruseles. Un respaldo de la v1
+  también se puede recuperar en la 1.1.
+- El service worker baja los archivos sin usar la memoria del navegador
+  (cache: "reload") para no guardar una versión vieja.
+
+Cómo se calcula el color de un anuncio
+--------------------------------------
+Costo de un cliente = costo por mensaje ÷ (compran ÷ escriben).
+"Compran de cada uno que escribe" sale de Mis números (últimos 90 días, si hay al
+menos 10 que escribieron y 1 que compró) o, si no, de lo que dijo la persona.
+  Espera    menos de 7 días sin cambios, o menos de 50 resultados
+  Va bien   un cliente cuesta menos de la mitad de la ganancia
+  Revisa    entre la mitad y toda la ganancia
+  Detente   más que la ganancia
+  Objetivo equivocado   el resultado no es "Conversaciones con mensajes iniciadas"
+Avisos: ya cansó (cada persona lo vio más veces y cada resultado salió más caro
+que en la revisión anterior), trae mensajes pero casi nadie compra (sale amarillo o
+rojo pero cada mensaje cuesta menos de la mitad de la ganancia) y pago desde iPhone.
+Las reglas marcadas [A VALIDAR] en app.js las decidió el Dev y esperan el ok del dueño.
 
 Cómo probarla en la computadora
 -------------------------------
@@ -50,7 +88,7 @@ Cómo cambiar el número de WhatsApp y el nombre
 4. Si cambias el nombre, cámbialo también en manifest.webmanifest ("name" y
    "short_name") y en index.html (<title> y apple-mobile-web-app-title).
 5. Cada vez que cambies cualquier archivo, abre sw.js y sube el número de CACHE
-   (app-semaforo-v1 → app-semaforo-v2). Si no, los teléfonos que ya la tienen
+   (hoy: app-semaforo-v3 → app-semaforo-v4). Si no, los teléfonos que ya la tienen
    siguen viendo la versión anterior.
 
 Otros ajustes en config.js
@@ -71,7 +109,9 @@ Recordatorios
 
 Respaldo
 --------
-Ajustes → "Guardar respaldo" crea un archivo .json con todo. En el iPhone abre el
+Ajustes → "Guardar respaldo" crea un archivo .json con todo: prospectos,
+semáforos, respuestas propias, ajustes, datos del negocio, campañas, ideas hechas
+y carruseles. En el iPhone abre el
 menú de compartir para guardarlo en Archivos, mandarlo por correo, etc.
 "Recuperar respaldo" lo carga de nuevo (reemplaza lo que hay en la app).
 
@@ -96,6 +136,9 @@ Nada de esto se ha contratado ni publicado.
 
 Pendiente antes de publicar
 ---------------------------
-- Número de WhatsApp de Roberto y nombre público de la app.
+- Nombre público de la app (el WhatsApp de Roberto ya está en config.js).
+- Que el dueño valide los textos [A VALIDAR] de data.js, ideas.js y app.js.
+- Probar la 1.1 en el iPhone del dueño, incluida la actualización desde la v1
+  (abrir la app dos veces: la primera baja la versión nueva, la segunda la usa).
 - Íconos definitivos (hoy son provisionales).
 - Que el dueño la pruebe una semana con prospectos reales (Roteiro de versiones).

@@ -9,7 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Semáforo">
-  <meta name="description" content="Anota a tus prospectos, sabe a quién darle seguimiento hoy y revisa tu Semáforo de Marketing.">
+  <meta name="description" content="Anota a tus prospectos, sabe a quién darle seguimiento hoy, revisa tus anuncios, arma tus carruseles y haz tu Semáforo de Marketing.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
   <title>App Semáforo</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -19,7 +19,7 @@
 </head>
 <body>
   <header class="top">
-    <h1 id="app-title">App Semáforo</h1>
+    <div class="marca"><span class="logo" id="app-logo" aria-hidden="true">🚦</span><h1 id="app-title">App Semáforo</h1></div>
     <button class="icon-btn" data-go="ajustes" aria-label="Ajustes">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm8.6-2.5.1-1-.1-1 2-1.6-2-3.4-2.4.9a8 8 0 0 0-1.7-1L16 3.5h-4l-.4 2.4a8 8 0 0 0-1.7 1l-2.4-.9-2 3.4 2 1.6-.1 1 .1 1-2 1.6 2 3.4 2.4-.9a8 8 0 0 0 1.7 1l.4 2.4h4l.4-2.4a8 8 0 0 0 1.7-1l2.4.9 2-3.4-2-1.6Z"/></svg>
     </button>
@@ -28,11 +28,11 @@
   <main id="view" tabindex="-1"></main>
 
   <nav class="tabs" aria-label="Secciones">
-    <button data-go="hoy"><span class="ti">●</span>Hoy toca</button>
-    <button data-go="prospectos"><span class="ti">＋</span>Prospectos</button>
-    <button data-go="respuestas"><span class="ti">✎</span>Respuestas</button>
-    <button data-go="numeros"><span class="ti">#</span>Números</button>
-    <button data-go="semaforo"><span class="ti sem"><i></i><i></i><i></i></span>Semáforo</button>
+    <button data-tab="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg>Hoy toca</button>
+    <button data-tab="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Vender</button>
+    <button data-tab="contenido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Contenido</button>
+    <button data-tab="campanas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Campañas</button>
+    <button data-tab="negocio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="19" rx="4"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></svg>Mi negocio</button>
   </nav>
 
   <div id="sheet" class="sheet" hidden>
@@ -44,6 +44,7 @@
 
   <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="ideas.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

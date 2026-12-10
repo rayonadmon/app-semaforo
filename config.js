@@ -8,9 +8,9 @@ window.CONFIG = {
   // Nombre público de la app. Provisional.
   APP_NAME: "App Semáforo",
 
-  // WhatsApp de Roberto: solo dígitos, con lada de país. Ejemplo: "5213312345678".
+  // WhatsApp de Roberto: solo dígitos, con lada de país. Ejemplo: "525652679043" (52 + 10 dígitos).
   // Mientras diga "INSERIR", el botón abre WhatsApp sin destinatario (con el mensaje escrito).
-  ROBERTO_WHATSAPP: "INSERIR",
+  ROBERTO_WHATSAPP: "525652679043",
 
   // Cuántas semanas seguidas con el mismo paso caído activan el aviso "¿Lo revisamos juntos?".
   // [A VALIDAR por el dueño]

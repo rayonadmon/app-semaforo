@@ -1,5 +1,8 @@
 /*
  * TEXTOS APROBADOS (Ficha del Producto, 2026-12-09). No reescribir sin ok del dueño.
+ * Versión 1.1: textos de Hoy toca, Revisa tu anuncio y Cómo van mis campañas al final de este archivo.
+ * Las 60 ideas y los carruseles están en ideas.js.
+ * Lo marcado [A VALIDAR] lo escribió el Dev y espera el ok del dueño: no se muestra esa marca en pantalla.
  */
 window.TEXTOS = {
   colores: {
@@ -120,5 +123,73 @@ window.TEXTOS = {
     { id: "cotizo", nombre: "Cotizó" },
     { id: "cita", nombre: "Cita" },
     { id: "compro", nombre: "Compró" }
-  ]
+  ],
+
+  /* =================== VERSIÓN 1.1 (aprobada el 2026-12-09) =================== */
+
+  // Pantalla vacía de Hoy toca (aprobada).
+  vacioHoy: "Anota a la primera persona que te escriba hoy 👇",
+  // [A VALIDAR] Textos de la racha (el de "días seguidos dando seguimiento" sale de la muestra aprobada).
+  racha: { titulo: "días seguidos dando seguimiento", cero: "Escríbele hoy a alguien y empieza tu racha." },
+
+  // Emojis de las áreas y de las respuestas del Semáforo (de la muestra aprobada).
+  emojiArea: { contenido: "📱", oferta: "🏷️", anuncios: "📣", whatsapp: "💬", numeros: "📊" },
+  emojiOpcion: ["😬", "🤔", "💪"],
+
+  anuncio: {
+    // "Una sola vez" (aprobadas).
+    preguntaTicket: "¿Cuánto cobras en promedio por venta?",
+    preguntaGanancia: "¿Cuánto te queda de ganancia en cada venta, más o menos?",
+    // [A VALIDAR] Pregunta cuando Mis números todavía no tiene datos suficientes.
+    preguntaTasa: "De cada 10 personas que te escriben, ¿cuántas te compran?",
+
+    // Los 5 números y cómo pueden aparecer en la captura (aprobado; dossier sección 2b).
+    // [A VALIDAR] nombres de la pantalla de resultados de una promoción hecha desde la app de Instagram; falta una captura real.
+    numeros: {
+      gasto: { pregunta: "¿Cuánto gastaste?", nombres: ["Importe gastado", "Monto gastado", "Gasto"] },
+      resultados: { pregunta: "¿Cuántos resultados dice?", nombres: ["Conversaciones con mensajes iniciadas", "Resultados"] },
+      cpr: { pregunta: "¿Cuánto te costó cada resultado?", nombres: ["Costo por: Conversación con mensajes iniciada", "Costo por resultado", "Costo por conversación con mensajes iniciada"] },
+      alcance: { pregunta: "¿A cuántas personas les llegó?", nombres: ["Alcance", "Espectadores", "Cuentas alcanzadas"] },
+      impresiones: { pregunta: "¿Cuántas veces se mostró?", nombres: ["Impresiones", "Reproducciones", "Visualizaciones"] }
+    },
+
+    // Los 4 colores (aprobados).
+    colores: {
+      espera: { emoji: "⚪", nombre: "Espera", texto: "Todavía es pronto para juzgarlo. No lo cambies, porque empieza de cero." },
+      verde: { emoji: "🟢", nombre: "Va bien", texto: "Este anuncio se paga solo. Mantenlo y no le muevas." },
+      amarillo: { emoji: "🟡", nombre: "Revisa", texto: "Ganas poco con cada cliente. Revisa la imagen y el texto, o qué pasa en tu WhatsApp." },
+      rojo: { emoji: "🔴", nombre: "Detente", texto: "Estás pagando por vender. Antes de meterle más dinero, revisa esto con alguien." },
+      // [A VALIDAR] Estado propio cuando el objetivo no busca mensajes (la ficha lo trae como aviso, no como color).
+      objetivo: { emoji: "🔴", nombre: "Objetivo equivocado", texto: "" }
+    },
+    botonRoberto: "📸 Mándale tu captura a Roberto",
+
+    // Avisos extra (aprobados).
+    avisos: {
+      cansado: "La gente ya lo vio muchas veces. Cambia la imagen.",
+      sinVentas: "El anuncio está haciendo su trabajo. Lo que falla es después: revisa tus respuestas y tus seguimientos.",
+      objetivo: "Elegiste un objetivo que no busca mensajes. Si quieres que te escriban, elige el de mensajes.",
+      iphone: "Si cargas saldo desde la app en iPhone, Apple puede cobrarte hasta 30 % extra. Mejor hazlo desde la computadora."
+    },
+
+    // Qué dice la captura junto al número de resultados. Si no es mensajes, es "objetivo equivocado" (aprobado).
+    tiposResultado: [
+      { id: "mensajes", nombre: "Conversaciones con mensajes iniciadas" },
+      { id: "interaccion", nombre: "Interacción con publicaciones" },
+      { id: "clics", nombre: "Clics en el enlace" },
+      { id: "resultados", nombre: "Solo dice «Resultados»" },
+      { id: "otro", nombre: "Otra cosa" }
+    ],
+
+    // [A VALIDAR] Mensajes nuevos para Roberto (no están en la ficha).
+    mensajeRojo: "Hola Roberto, revisé mi anuncio en la app y me salió en rojo: cada cliente me cuesta {costo} y me deja {ganancia}. Te mando mi captura.",
+    mensajeObjetivo: "Hola Roberto, revisé mi anuncio en la app y me dice que elegí un objetivo que no busca mensajes. Te mando mi captura.",
+    mensajeCampana: "Hola Roberto, mi campaña \"{nombre}\" lleva 2 semanas en rojo en la app. Te mando mi captura. ¿La revisamos?"
+  },
+
+  campanas: {
+    // Avisos (aprobados).
+    dosSemanasRojo: "Esta campaña lleva 2 semanas en rojo",
+    cansada: "Ya cansó: cambia la imagen"
+  }
 };
