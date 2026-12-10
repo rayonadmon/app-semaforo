@@ -3,7 +3,7 @@
  * Aprobado por el dueño el 2026-12-09 (Ficha del Producto, sección "Versión 1.1"):
  *   las 60 ideas (texto, ejemplo y tipo de carrusel, copiados tal cual de la ficha), los 5 tipos de carrusel
  *   con el nombre de sus láminas, las 3 preguntas, las 4 acciones finales, las 3 reglas y los 2 avisos de las ideas.
- * Lo marcado [A VALIDAR] lo escribió el Dev para que la guía funcione: no está en la ficha.
+ * Lo marcado [Aprobado por el dueño 2026-12-09] lo escribió el Dev para que la guía funcione: no está en la ficha.
  */
 window.CONTENIDO = {
   grupos: [
@@ -90,9 +90,9 @@ window.CONTENIDO = {
       quien: "¿A quién le hablas?",
       accion: "¿Qué quieres que hagan al final?"
     },
-    // [A VALIDAR] Ejemplos de las preguntas (salen del ejemplo aprobado de líderes de equipo).
+    // [Aprobado por el dueño 2026-12-09] Ejemplos de las preguntas (salen del ejemplo aprobado de líderes de equipo).
     ejemplos: { tema: "dar retroalimentación", quien: "los líderes nuevos" },
-    // Las 4 acciones (aprobadas). La frase "cta" de cada una es [A VALIDAR]: la escribió el Dev.
+    // Las 4 acciones (aprobadas). La frase "cta" de cada una es [Aprobado por el dueño 2026-12-09]: la escribió el Dev.
     acciones: [
       { id: "seguir", nombre: "Seguirte", emoji: "➕", cta: "Sígueme para más ideas como esta." },
       { id: "escribir", nombre: "Escribirte", emoji: "💬", cta: "¿Quieres ayuda con esto? Escríbeme y lo vemos." },
@@ -104,10 +104,10 @@ window.CONTENIDO = {
     maxPalabras: 20,
 
     /* Los 5 tipos. El nombre de cada lámina (t) es el aprobado.
-     * q = pregunta corta, ej = ejemplo, pre = texto con el que empieza la respuesta: [A VALIDAR], los escribió el Dev,
+     * q = pregunta corta, ej = ejemplo, pre = texto con el que empieza la respuesta: [Aprobado por el dueño 2026-12-09], los escribió el Dev,
      * salvo los ejemplos de "3 errores que…", que son el ejemplo aprobado (líderes de equipo).
      * En pre: {tema}, {quien} y {cta} se llenan con las 3 respuestas.
-     * resumen = lámina (contando desde 0) que va en la descripción del post. [A VALIDAR] */
+     * resumen = lámina (contando desde 0) que va en la descripción del post. [Aprobado por el dueño 2026-12-09] */
     tipos: [
       {
         id: "errores", nombre: "3 errores que…", emoji: "⚠️", desc: "3 errores comunes y qué hacer en cambio.", resumen: 5,

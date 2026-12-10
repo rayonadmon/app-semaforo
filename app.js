@@ -229,7 +229,7 @@
   function emojiSeguimiento(p) { return p.nextKind === "seg2" ? "🔴" : p.nextKind === "seg1" ? "🟡" : "📅"; }
 
   /* ---------- Racha (días seguidos dando seguimiento) ----------
-   * [A VALIDAR] Cuenta un día cuando la persona anota a alguien, cambia un paso, abre el WhatsApp desde Hoy toca,
+   * [Aprobado por el dueño 2026-12-09] Cuenta un día cuando la persona anota a alguien, cambia un paso, abre el WhatsApp desde Hoy toca,
    * marca "Ya le escribí" o manda una respuesta lista. La racha sigue viva hasta que termina el día siguiente. */
   function registrar() {
     var h = hoy();
@@ -310,7 +310,7 @@
 
   /* ---------- Revisa tu anuncio ---------- */
   // De cada uno que escribe, cuántos compran. Sale de Mis números (últimos 90 días) si hay datos; si no, lo que dijo la persona.
-  // [A VALIDAR] "Hay datos" = al menos 10 personas que escribieron y 1 que compró en 90 días.
+  // [Aprobado por el dueño 2026-12-09] "Hay datos" = al menos 10 personas que escribieron y 1 que compró en 90 días.
   function tasaCompra() {
     var r = contar(sumar(hoy(), -90), hoy());
     if (r.c.escribio >= 10 && r.c.compro >= 1) return { tasa: Math.min(1, r.c.compro / r.c.escribio), fuente: "numeros", escribio: r.c.escribio, compro: r.c.compro };
@@ -332,18 +332,19 @@
     var mensajes = r.tipo === "mensajes" || (r.tipo === "resultados" && r.buscaMensajes !== "no");
     if (r.cpr > 0 && r.tasa > 0) { o.costoCliente = r.cpr / r.tasa; o.ratio = r.ganancia > 0 ? o.costoCliente / r.ganancia : null; }
     if (!mensajes) {
-      // [A VALIDAR] Con un objetivo que no busca mensajes no se puede medir el costo de un cliente: se muestra el aviso como resultado.
+      // [Aprobado por el dueño 2026-12-09] Con un objetivo que no busca mensajes no se puede medir el costo de un cliente: se muestra el aviso como resultado.
       o.color = "objetivo"; o.avisos.push("objetivo"); o.costoCliente = null; o.ratio = null;
     } else {
-      if (r.dias === "menos7" || !(r.resultados >= 50) || o.ratio == null) o.color = "espera";
+      // Aprobado por el dueño 2026-12-09: con 7 días o más sin cambios se juzga con los mensajes que tenga (sin mínimo de 50).
+      if (r.dias === "menos7" || o.ratio == null) o.color = "espera";
       else if (o.ratio < 0.5) o.color = "verde";
       else if (o.ratio <= 1) o.color = "amarillo";
       else o.color = "rojo";
-      // [A VALIDAR] "Trae mensajes pero casi nadie compra": el color sale amarillo o rojo,
+      // [Aprobado por el dueño 2026-12-09] "Trae mensajes pero casi nadie compra": el color sale amarillo o rojo,
       // pero cada mensaje cuesta menos de la mitad de la ganancia (el anuncio no es lo caro, lo caro es que pocos compran).
       if ((o.color === "amarillo" || o.color === "rojo") && r.cpr < r.ganancia / 2) o.avisos.push("sinVentas");
     }
-    // [A VALIDAR] "Ya cansó": contra su revisión anterior, cada persona lo vio más veces y cada resultado salió más caro.
+    // [Aprobado por el dueño 2026-12-09] "Ya cansó": contra su revisión anterior, cada persona lo vio más veces y cada resultado salió más caro.
     if (prev && o.freq && prev.freq && o.freq > prev.freq && r.cpr > prev.cpr) o.avisos.push("cansado");
     if (r.iphone === "si") o.avisos.push("iphone");
     return o;
@@ -784,7 +785,7 @@
         '<button class="btn lin chico" data-action="an-datos">Cambiar mis datos</button></div>';
     }
     html += '<details class="card glosario"><summary>📖 ¿Qué es cada número?</summary>' +
-      // [A VALIDAR] Glosario en palabras simples (adaptado del borrador del dossier, sección 4).
+      // [Aprobado por el dueño 2026-12-09] Glosario en palabras simples (adaptado del borrador del dossier, sección 4).
       "<p><b>Gasto:</b> lo que pagaste por el anuncio.</p>" +
       "<p><b>Resultados:</b> lo que le pediste a Meta que consiguiera. Si quieres que te escriban, debe decir \"Conversaciones con mensajes iniciadas\".</p>" +
       "<p><b>Costo por resultado:</b> lo que te costó cada mensaje.</p>" +
@@ -877,7 +878,7 @@
         html += '<p class="sub centro">' + (r.color === "espera" ? "Con los números de hoy, cada cliente te sale en " : "Cada cliente te cuesta ") + '<b class="blanco">' + esc(dinero(r.costoCliente)) + '</b> y te deja <b class="blanco">' + esc(dinero(r.ganancia)) + "</b>.</p>";
       }
       html += '<p class="centro">' + esc(col.texto) + "</p>";
-      if (r.color === "espera") html += '<p class="small muted centro">Juzga tu anuncio cuando lleve 7 días sin cambios y 50 mensajes o más.</p>';
+      if (r.color === "espera") html += '<p class="small muted centro">Juzga tu anuncio cuando lleve 7 días sin cambios.</p>';
     }
     html += '<div class="kpis">' +
       kpi("💸 Gastaste", dinero(r.gasto)) +

@@ -2,7 +2,7 @@
  * TEXTOS APROBADOS (Ficha del Producto, 2026-12-09). No reescribir sin ok del dueño.
  * Versión 1.1: textos de Hoy toca, Revisa tu anuncio y Cómo van mis campañas al final de este archivo.
  * Las 60 ideas y los carruseles están en ideas.js.
- * Lo marcado [A VALIDAR] lo escribió el Dev y espera el ok del dueño: no se muestra esa marca en pantalla.
+ * Lo marcado [Aprobado por el dueño 2026-12-09] lo escribió el Dev y espera el ok del dueño: no se muestra esa marca en pantalla.
  */
 window.TEXTOS = {
   colores: {
@@ -84,13 +84,13 @@ window.TEXTOS = {
   finalPregunta: "¿Quieres revisarlo con Roberto?",
   // Mensaje aprobado. {areas} se reemplaza por las áreas en rojo.
   mensajeRoberto: "Hola Roberto, hice el Semáforo. Me salió rojo en {areas}. Quiero revisarlo contigo.",
-  // [A VALIDAR] Variante cuando no hay áreas en rojo (el mensaje aprobado sin la frase del rojo).
+  // [Aprobado por el dueño 2026-12-09] Variante cuando no hay áreas en rojo (el mensaje aprobado sin la frase del rojo).
   mensajeRobertoSinRojo: "Hola Roberto, hice el Semáforo. Quiero revisarlo contigo.",
   // Puente a Punto Ciego
   puenteTitulo: "¿Lo revisamos juntos? → Punto Ciego",
-  // [A VALIDAR] Mensaje del puente desde Mis números (texto nuevo, no está en la ficha).
+  // [Aprobado por el dueño 2026-12-09] Mensaje del puente desde Mis números (texto nuevo, no está en la ficha).
   mensajePuenteNumeros: "Hola Roberto, en mi app se me cae la gente en el mismo paso ({paso}) desde hace varias semanas. ¿Lo revisamos juntos?",
-  // [A VALIDAR] Mensaje del puente cuando un área sigue en rojo (texto nuevo, no está en la ficha).
+  // [Aprobado por el dueño 2026-12-09] Mensaje del puente cuando un área sigue en rojo (texto nuevo, no está en la ficha).
   mensajePuenteSemaforo: "Hola Roberto, hice el Semáforo otra vez y sigo en rojo en {areas}. ¿Lo revisamos juntos?",
 
   // Ruta de una venta por WhatsApp
@@ -129,7 +129,7 @@ window.TEXTOS = {
 
   // Pantalla vacía de Hoy toca (aprobada).
   vacioHoy: "Anota a la primera persona que te escriba hoy 👇",
-  // [A VALIDAR] Textos de la racha (el de "días seguidos dando seguimiento" sale de la muestra aprobada).
+  // [Aprobado por el dueño 2026-12-09] Textos de la racha (el de "días seguidos dando seguimiento" sale de la muestra aprobada).
   racha: { titulo: "días seguidos dando seguimiento", cero: "Escríbele hoy a alguien y empieza tu racha." },
 
   // Emojis de las áreas y de las respuestas del Semáforo (de la muestra aprobada).
@@ -140,7 +140,7 @@ window.TEXTOS = {
     // "Una sola vez" (aprobadas).
     preguntaTicket: "¿Cuánto cobras en promedio por venta?",
     preguntaGanancia: "¿Cuánto te queda de ganancia en cada venta, más o menos?",
-    // [A VALIDAR] Pregunta cuando Mis números todavía no tiene datos suficientes.
+    // [Aprobado por el dueño 2026-12-09] Pregunta cuando Mis números todavía no tiene datos suficientes.
     preguntaTasa: "De cada 10 personas que te escriben, ¿cuántas te compran?",
 
     // Los 5 números y cómo pueden aparecer en la captura (aprobado; dossier sección 2b).
@@ -159,7 +159,7 @@ window.TEXTOS = {
       verde: { emoji: "🟢", nombre: "Va bien", texto: "Este anuncio se paga solo. Mantenlo y no le muevas." },
       amarillo: { emoji: "🟡", nombre: "Revisa", texto: "Ganas poco con cada cliente. Revisa la imagen y el texto, o qué pasa en tu WhatsApp." },
       rojo: { emoji: "🔴", nombre: "Detente", texto: "Estás pagando por vender. Antes de meterle más dinero, revisa esto con alguien." },
-      // [A VALIDAR] Estado propio cuando el objetivo no busca mensajes (la ficha lo trae como aviso, no como color).
+      // [Aprobado por el dueño 2026-12-09] Estado propio cuando el objetivo no busca mensajes (la ficha lo trae como aviso, no como color).
       objetivo: { emoji: "🔴", nombre: "Objetivo equivocado", texto: "" }
     },
     botonRoberto: "📸 Mándale tu captura a Roberto",
@@ -181,7 +181,7 @@ window.TEXTOS = {
       { id: "otro", nombre: "Otra cosa" }
     ],
 
-    // [A VALIDAR] Mensajes nuevos para Roberto (no están en la ficha).
+    // [Aprobado por el dueño 2026-12-09] Mensajes nuevos para Roberto (no están en la ficha).
     mensajeRojo: "Hola Roberto, revisé mi anuncio en la app y me salió en rojo: cada cliente me cuesta {costo} y me deja {ganancia}. Te mando mi captura.",
     mensajeObjetivo: "Hola Roberto, revisé mi anuncio en la app y me dice que elegí un objetivo que no busca mensajes. Te mando mi captura.",
     mensajeCampana: "Hola Roberto, mi campaña \"{nombre}\" lleva 2 semanas en rojo en la app. Te mando mi captura. ¿La revisamos?"
